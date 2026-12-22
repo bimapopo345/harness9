@@ -311,7 +311,8 @@ harness9's basic built-in tools cover a Minimum Viable Toolset for file I/O, she
 | `edit_file`  | `internal/tools/edit_file.go`  | Precise text replacement (multi-level fuzzy matching) | Yes — safePath validation |
 | `bash`       | `internal/tools/bash.go`       | Execute arbitrary bash commands  | No — YOLO philosophy, no command whitelist |
 | `git_status` | `internal/tools/git_status.go` | Read-only git status (`--porcelain=v1 --branch`, paths relative to the repository root) | Partial — read-only hardening, refuses a `.git` file or `core.worktree` pointing outside workDir (not a complete boundary); runs on the host, not registered when a sandbox is enabled |
-| `git_diff`   | `internal/tools/git_diff.go`   | Read-only unstaged/staged diff, optional `path` (paths relative to workDir) | Partial — safePath validation plus the same |
+| `git_diff`   | `internal/tools/git_diff.go`   | Read-only unstaged/staged diff, optional `path` (paths relative to workDir) | Partial - safePath validation plus the same |
+| `list_tree`  | `internal/tools/list_tree.go`  | Directory tree listing that honors `.gitignore`, capped by `max_depth`/`max_entries` | Yes - safePath validation plus a real-path check that rejects symlinks escaping workDir |
 
 ### Shared Security Module: safePath (Path Sandbox)
 
@@ -511,6 +512,7 @@ Error information is valuable context for the LLM. When a tool execution fails, 
 | `internal/tools/bash.go` | `bash` tool implementation |
 | `internal/tools/git_status.go` | `git_status` tool implementation and the shared read-only git runner (runGit) |
 | `internal/tools/git_diff.go` | `git_diff` tool implementation |
+| `internal/tools/list_tree.go` | `list_tree` tool implementation (gitignore-aware directory walk with depth/entry caps) |
 | `internal/provider/interface.go` | LLMProvider interface definition |
 | `internal/provider/openai.go` | OpenAI-compatible API adapter |
 | `internal/provider/anthropic.go` | Anthropic-compatible API adapter |

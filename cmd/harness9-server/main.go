@@ -103,6 +103,7 @@ func main() {
 		tools.NewWriteFileTool(absWorkDir),
 		tools.NewEditFileTool(absWorkDir),
 		tools.NewBashTool(absWorkDir),
+		tools.NewListTreeTool(absWorkDir),
 		tools.NewGitStatusTool(absWorkDir),
 		tools.NewGitDiffTool(absWorkDir),
 		tools.NewWebFetchTool(),

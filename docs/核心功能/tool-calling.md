@@ -312,6 +312,7 @@ harness9 内置的基础工具覆盖文件 I/O、Shell 命令执行与只读 git
 | `bash`       | `internal/tools/bash.go`       | 执行任意 bash 命令  | ❌ YOLO 哲学，不做命令白名单 |
 | `git_status` | `internal/tools/git_status.go` | 只读查看 git 状态（`--porcelain=v1 --branch`，路径相对仓库根目录） | ⚠️ 只读加固，拒绝指向 workDir 之外的 .git 文件或 core.worktree（并非完整边界）；在宿主机运行，启用沙箱时不注册 |
 | `git_diff`   | `internal/tools/git_diff.go`   | 只读查看未暂存/已暂存差异，可选 `path`（路径相对 workDir） | ⚠️ safePath 校验 + 同上 |
+| `list_tree`  | `internal/tools/list_tree.go`  | 列出目录树（遵循 .gitignore，`max_depth`/`max_entries` 限流） | ✅ safePath 校验 + 符号链接真实路径复核 |
 
 ### 共享安全模块：safePath（路径沙箱）
 
@@ -511,6 +512,7 @@ LLM 的工具结果通过文本通道传递。无论工具输出是命令行输�
 | `internal/tools/bash.go` | `bash` 工具实现 |
 | `internal/tools/git_status.go` | `git_status` 工具实现与共享的只读 git 执行加固（runGit） |
 | `internal/tools/git_diff.go` | `git_diff` 工具实现 |
+| `internal/tools/list_tree.go` | `list_tree` 工具实现（.gitignore 感知的目录遍历 + 深度/条目上限） |
 | `internal/provider/interface.go` | LLMProvider 接口定义 |
 | `internal/provider/openai.go` | OpenAI 兼容 API 适配器 |
 | `internal/provider/anthropic.go` | Anthropic 兼容 API 适配器 |
